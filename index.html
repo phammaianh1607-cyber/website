@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation | Đăng Khoa & Lan Nhinh</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        'bg-cream': '#fcf8f2',
+                        'text-brown': '#4a3f35',
+                        'accent-tan': '#d4c5b3'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #e5dfd5; /* Màu nền viền ngoài màn hình máy tính */
+            color: #4a3f35;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Tùy chỉnh thanh cuộn cho mượt mà */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d4c5b3; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a3917e; }
+
+        /* Khung hiển thị thay thế nếu thiếu ảnh (Dùng cho lúc Preview) */
+        .img-fallback-wrapper {
+            position: relative;
+            width: 100%;
+            min-h: 500px;
+            background-color: #f5f0eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #8c7c6b;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body class="antialiased flex justify-center min-h-screen">
+
+    <!-- KHUNG ĐIỆN THOẠI -->
+    <!-- Dùng h-[100dvh] để tương thích hoàn hảo với màn hình điện thoại, overflow-hidden để khóa cuộn ban đầu -->
+    <div id="app-container" class="relative w-full max-w-[450px] bg-[#f5f0eb] shadow-2xl h-[100dvh] overflow-hidden">
+
+        <!-- ==========================================
+             TRANG 1: VỎ BÌ THƯ (Nằm đè lên trên cùng)
+        =========================================== -->
+        <div id="cover-page" class="absolute inset-0 z-50 flex flex-col items-center justify-center cursor-pointer transition-opacity duration-1000 bg-[#f5f0eb]">
+            <span class="absolute z-0 px-6 text-center text-sm text-[#8c7c6b] leading-relaxed">
+                [Ảnh 1: Vỏ phong bì]<br>Vui lòng để file HTML cùng thư mục với ảnh all-01.png
+            </span>
+            <img src="./all-01.png" class="absolute inset-0 w-full h-full object-contain z-10 bg-[#f5f0eb]" onerror="this.style.display='none'">
+            
+            <!-- Nút nhấp nháy gợi ý mở thiệp -->
+            <div id="hint-text" class="absolute bottom-16 left-1/2 -translate-x-1/2 z-30 text-gray-500 text-sm tracking-widest animate-pulse font-sans bg-white/95 px-8 py-3 rounded-full shadow-lg border border-gray-100 whitespace-nowrap transition-opacity duration-500">
+                Chạm để mở thiệp ♡
+            </div>
+        </div>
+
+        <!-- ==========================================
+             VÙNG CUỘN NỘI DUNG (Chứa Trang 2 trở đi)
+        =========================================== -->
+        <div id="content-scroll" class="w-full h-full overflow-y-hidden overflow-x-hidden relative z-40 bg-[#f5f0eb]">
+            
+            <!-- Trang 2 (Luôn nằm trên cùng vùng cuộn, sẽ hiện ra khi Trang 1 mờ đi) -->
+            <div class="relative w-full bg-[#f5f0eb]">
+                <span class="absolute inset-0 z-0 flex items-center justify-center px-4 text-center text-sm text-[#8c7c6b]">
+                    [Trang 2: we're getting married]<br>Thiếu ảnh all-02.png
+                </span>
+                <img src="./all-02.png" class="relative w-full h-auto z-10 block min-h-[500px] object-cover" onerror="this.style.opacity='0'">
+            </div>
+
+            <!-- Các Trang còn lại (Bị ẩn đi, sẽ hiện ra và trượt lên sau 1s) -->
+            <div id="hidden-pages" class="hidden opacity-0 translate-y-12 transition-all duration-1000 ease-out flex-col bg-[#f5f0eb]">
+                
+                <!-- Trang 3 -->
+                <div class="img-fallback-wrapper">
+                    <span class="absolute z-0 px-4">[Trang 3]<br>Thiếu ảnh all-03.png</span>
+                    <img src="./all-03.png" class="relative w-full h-auto z-10 block" onerror="this.style.opacity='0'">
+                </div>
+
+                <!-- Trang 4 -->
+                <div class="img-fallback-wrapper">
+                    <span class="absolute z-0 px-4">[Trang 4]<br>Thiếu ảnh all-04.png</span>
+                    <img src="./all-04.png" class="relative w-full h-auto z-10 block" onerror="this.style.opacity='0'">
+                </div>
+
+                <!-- Trang 5 -->
+                <div class="img-fallback-wrapper">
+                    <span class="absolute z-0 px-4">[Trang 5]<br>Thiếu ảnh all-05.png</span>
+                    <img src="./all-05.png" class="relative w-full h-auto z-10 block" onerror="this.style.opacity='0'">
+                </div>
+
+                <!-- Trang 6 -->
+                <div class="img-fallback-wrapper">
+                    <span class="absolute z-0 px-4">[Trang 6]<br>Thiếu ảnh all-06.png</span>
+                    <img src="./all-06.png" class="relative w-full h-auto z-10 block" onerror="this.style.opacity='0'">
+                </div>
+
+                <!-- Trang 7 -->
+                <div class="img-fallback-wrapper border-b-0">
+                    <span class="absolute z-0 px-4">[Trang 7]<br>Thiếu ảnh all-07.png</span>
+                    <img src="./all-07.png" class="relative w-full h-auto z-10 block" onerror="this.style.opacity='0'">
+                </div>
+                
+                <!-- ==========================================
+                     PHẦN: SỔ LƯU BÚT AI (GEMINI)
+                =========================================== -->
+                <div class="px-6 py-12 bg-[#fcf8f2] relative z-10 border-t border-accent-tan/30 shrink-0">
+                    <div class="text-center mb-6">
+                        <h2 class="font-serif text-3xl mb-2 text-text-brown">Sổ Lưu Bút ✨</h2>
+                        <p class="font-sans text-sm text-gray-600">
+                            Gửi gắm những lời chúc tốt đẹp nhất tới cô dâu và chú rể bằng trợ lý AI thông minh!
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-accent-tan/30">
+                        <div class="flex gap-3 mb-4">
+                            <select id="wish-relation" class="w-1/2 p-2 rounded-lg border border-gray-200 font-sans text-sm outline-none focus:border-accent-tan text-text-brown bg-gray-50">
+                                <option value="bạn bè">Bạn bè</option>
+                                <option value="đồng nghiệp">Đồng nghiệp</option>
+                                <option value="người thân">Người thân</option>
+                            </select>
+                            <select id="wish-style" class="w-1/2 p-2 rounded-lg border border-gray-200 font-sans text-sm outline-none focus:border-accent-tan text-text-brown bg-gray-50">
+                                <option value="chân thành và cảm động">Chân thành</option>
+                                <option value="hài hước, lầy lội">Hài hước</option>
+                                <option value="thơ mộng, bay bổng">Bay bổng</option>
+                            </select>
+                        </div>
+                        
+                        <button id="btn-generate-wish" class="w-full bg-[#d4c5b3] hover:bg-[#c4b39e] text-[#4a3f35] font-bold font-sans py-3 px-4 rounded-lg transition-colors mb-4 shadow-sm flex justify-center items-center gap-2">
+                            <span>✨ Tạo lời chúc bằng AI</span>
+                        </button>
+                        
+                        <div id="wish-loading" class="hidden mb-4 text-sm text-center text-[#c4b39e] font-bold animate-pulse font-sans">
+                            AI đang suy nghĩ lời chúc thật hay...
+                        </div>
+
+                        <textarea id="wish-result" rows="4" class="w-full p-3 rounded-lg border border-gray-200 font-sans text-sm text-gray-700 outline-none focus:border-accent-tan resize-none mb-4 bg-gray-50" placeholder="Lời chúc của bạn sẽ hiện ở đây, bạn có thể chỉnh sửa lại cho ưng ý nhé..."></textarea>
+                        
+                        <button id="btn-send-wish" class="w-full bg-[#4a3f35] hover:bg-[#322a23] text-white font-bold font-sans py-3 px-4 rounded-lg transition-colors shadow-sm">
+                            Gửi lời chúc
+                        </button>
+                    </div>
+                    <p class="text-center mt-8 font-serif italic text-sm text-gray-400">© 2026 Đăng Khoa & Lan Nhinh</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const coverPage = document.getElementById('cover-page');
+            const hintText = document.getElementById('hint-text');
+            const contentScroll = document.getElementById('content-scroll');
+            const hiddenPages = document.getElementById('hidden-pages');
+
+            coverPage.addEventListener('click', () => {
+                // 1. Ẩn nút gợi ý và làm mờ Trang 1 (Thời gian mờ: 1 giây)
+                hintText.style.opacity = '0';
+                coverPage.style.opacity = '0';
+                coverPage.style.pointerEvents = 'none'; // Ngăn click đúp
+                
+                // 2. Thiết lập bộ đếm thời gian
+                // 1000ms = Đợi Trang 1 mờ hẳn (Lúc này Trang 2 đã lộ ra hoàn toàn)
+                setTimeout(() => {
+                    coverPage.style.display = 'none'; // Xóa hẳn Trang 1 khỏi khung hình
+                    
+                    // 3. Đợi thêm ĐÚNG 1 GIÂY (1000ms) như yêu cầu của bạn 
+                    // => Tổng cộng là 2000ms tính từ lúc click
+                    setTimeout(() => {
+                        // Hiển thị các trang bên dưới (bỏ class hidden)
+                        hiddenPages.classList.remove('hidden');
+                        hiddenPages.classList.add('flex');
+                        
+                        // Kích hoạt lại luồng render của trình duyệt để chạy hiệu ứng CSS
+                        void hiddenPages.offsetWidth;
+                        
+                        // Tạo hiệu ứng trượt lên và hiện rõ dần
+                        hiddenPages.classList.remove('opacity-0', 'translate-y-12');
+                        hiddenPages.classList.add('opacity-100', 'translate-y-0');
+                        
+                        // Mở khóa thanh cuộn để khách có thể lướt xuống
+                        contentScroll.classList.remove('overflow-y-hidden');
+                        contentScroll.classList.add('overflow-y-auto');
+                        
+                    }, 1000); // 1 giây chờ sau khi thấy Trang 2
+                    
+                }, 1000); // 1 giây cho hiệu ứng mờ Trang 1
+                
+            }, { once: true });
+
+
+            // --- TÍCH HỢP GEMINI API CHO SỔ LƯU BÚT ---
+            const apiKey = ""; 
+            const modelUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            async function fetchWithRetry(url, options, maxRetries = 5) {
+                const delays = [1000, 2000, 4000, 8000, 16000];
+                for (let i = 0; i < maxRetries; i++) {
+                    try {
+                        const response = await fetch(url, options);
+                        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                        return await response.json();
+                    } catch (error) {
+                        if (i === maxRetries - 1) throw error;
+                        await new Promise(res => setTimeout(res, delays[i]));
+                    }
+                }
+            }
+
+            const btnGenerate = document.getElementById('btn-generate-wish');
+            const btnSend = document.getElementById('btn-send-wish');
+            const wishResult = document.getElementById('wish-result');
+            const wishLoading = document.getElementById('wish-loading');
+
+            btnGenerate.addEventListener('click', async () => {
+                const relation = document.getElementById('wish-relation').value;
+                const style = document.getElementById('wish-style').value;
+                
+                wishLoading.classList.remove('hidden');
+                btnGenerate.disabled = true;
+                btnGenerate.classList.add('opacity-50', 'cursor-not-allowed');
+                wishResult.value = "";
+                
+                const prompt = `Viết một lời chúc đám cưới bằng tiếng Việt, độ dài từ 2 đến 3 câu, dành cho cô dâu Lan Nhinh và chú rể Đăng Khoa. Tôi là ${relation} của họ. Hãy viết theo phong cách ${style}. Nội dung thân thiện, chân thành, dễ thương. Trả lời trực tiếp nội dung lời chúc, không dùng ký tự đặc biệt, không in đậm, không in nghiêng.`;
+                
+                try {
+                    const result = await fetchWithRetry(modelUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }]
+                        })
+                    });
+                    
+                    const generatedText = result.candidates?.[0]?.content?.parts?.[0]?.text || "Có lỗi xảy ra, vui lòng thử lại sau.";
+                    wishResult.value = generatedText.replace(/[*_#]/g, '').trim(); 
+                } catch (error) {
+                    console.error("AI Generation failed:", error);
+                    wishResult.value = "Xin lỗi, AI đang bận rộn chút xíu. Bạn có thể tự viết tay lời chúc hoặc thử lại sau nhé!";
+                } finally {
+                    wishLoading.classList.add('hidden');
+                    btnGenerate.disabled = false;
+                    btnGenerate.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+            });
+
+            btnSend.addEventListener('click', () => {
+                if (wishResult.value.trim() !== '') {
+                    const originalText = btnSend.innerText;
+                    btnSend.innerText = "Đã gửi thành công! ♡";
+                    btnSend.classList.replace('bg-[#4a3f35]', 'bg-[#6b705c]'); 
+                    
+                    setTimeout(() => {
+                        wishResult.value = "";
+                        btnSend.innerText = originalText;
+                        btnSend.classList.replace('bg-[#6b705c]', 'bg-[#4a3f35]');
+                    }, 3000);
+                } else {
+                    wishResult.classList.add('border-red-400');
+                    setTimeout(() => wishResult.classList.remove('border-red-400'), 500);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
